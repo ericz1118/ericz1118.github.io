@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tilting Storage Bin Mechanism | Eric Zhong</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="../index.html" class="brand">Eric Zhong</a>
+      <nav>
+        <a href="../index.html#projects">Projects</a>
+        <a href="https://github.com/ericz1118" target="_blank" rel="noopener">GitHub</a>
+        <a href="../assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <a href="../index.html" class="back-link">&larr; Back to all projects</a>
+
+    <div class="case-header">
+      <div class="tags">
+        <span class="tag">Onshape CAD</span>
+        <span class="tag">Mechanism Design</span>
+        <span class="tag">DFMA</span>
+        <span class="tag tag-muted">Status: CAD Complete / Ready for Fabrication</span>
+      </div>
+      <h1>Tilting Storage Bin Mechanism</h1>
+      <p class="case-meta">
+        Personal Mechanical Design Study for Triton Lunabotics &middot; December 2026
+      </p>
+    </div>
+
+    <!-- Hero Animation / Isometric Render -->
+    <figure class="figure-box">
+      <img
+        src="../assets/tilt-mechanism/tilt-sweep.gif"
+        alt="Full 0 to 55 degree motion sweep of the PA-14-6 tilting bin assembly"
+      />
+      <figcaption class="figure-caption">
+        Full 0° to 55° tilt stroke verified in Onshape Assembly using Revolute, Cylindrical,
+        and limited Slider (0&ndash;6 in) mates.
+      </figcaption>
+    </figure>
+
+    <!-- Overview & Key Specs -->
+    <section class="content-section">
+      <h2>1. Design Objective &amp; System Specifications</h2>
+      <p>
+        To prepare for Triton Lunabotics fabrication, I designed a compact, single-actuator
+        tilting frame capable of dumping a loaded lunar regolith storage bin to a 55° angle
+        from a flat 24-inch rover chassis. The goal was to move beyond conceptual 3D modeling
+        into a fully hardware-populated, interference-checked assembly ready for waterjet,
+        CNC, and drill-press fabrication.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Specification</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Frame Geometry</strong></td>
+            <td>24.0 in 6061-T6 aluminum square tubing (Base Tube &amp; Bin Tube)</td>
+          </tr>
+          <tr>
+            <td><strong>Actuator</strong></td>
+            <td>Progressive Automations PA-14-6 (12V DC, 6.0 in stroke, 150 lb force rating)</td>
+          </tr>
+          <tr>
+            <td><strong>Actuator Lengths</strong></td>
+            <td>10.13 in retracted (0° flat) &rarr; 16.13 in extended (55° max dump angle)</td>
+          </tr>
+          <tr>
+            <td><strong>Custom Hardware</strong></td>
+            <td>6061-T6 aluminum clevis brackets (0.25 in ears) &amp; flat hinge plates</td>
+          </tr>
+          <tr>
+            <td><strong>Fasteners &amp; Pivots</strong></td>
+            <td>1/4-20 &times; 1.75 in SHCS + nyloc nuts; 1/4 &times; 1.5 in clevis pins; 1/2-13 partially threaded hinge bolt</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Engineering Math & Component Sizing -->
+    <section class="content-section">
+      <h2>2. Static Load Analysis &amp; Actuator Sizing</h2>
+      <p>
+        At the flat 0° starting position, the actuator operates at its shallowest angle,
+        producing a perpendicular lever arm of <strong>2.67 in</strong> about the rear main hinge.
+        Summing moments for a 20 lb target bin load showed a peak start-up thrust requirement
+        of roughly <strong>90&ndash;95 lb</strong>.
+      </p>
+      <p>
+        Rather than risking stall with a standard 50 lb actuator, I sized the assembly around the
+        <strong>150 lb PA-14-6</strong> unit (~1.6&times; force margin) and verified tear-out
+        strength on the 0.25 in 6061-T6 clevis ears by hand calculation (~60&times; safety factor
+        at peak load). For the main rear pivot, I specified a partially threaded
+        <strong>1/2-13</strong> bolt so the aluminum bin hinge tab rotates on a smooth steel
+        shoulder rather than wearing against threads.
+      </p>
+    </section>
+
+    <!-- Design Iterations & DFMA -->
+    <section class="content-section">
+      <h2>3. Design Iterations &amp; Interference Resolution (DFMA)</h2>
+      <p>
+        Populating every standard fastener and running Onshape Interference Detection at both
+        0° and 55° uncovered three real fabrication issues that were resolved directly in CAD:
+      </p>
+
+      <div class="iteration-list">
+        <div class="iteration-item">
+          <strong>Collision #1 &mdash; Lower Bracket Ears &amp; Bolt Head Clearance</strong>
+          <p>
+            Interference detection at 0° caught the PA-14-6 housing colliding with the original
+            1.00 in OD clevis ears and grazing the right-side 1/4-20 socket head cap screw.
+            Reduced the ear outer diameter to <strong>0.75 in</strong> and raised the pin center
+            height by <strong>0.25 in</strong>, clearing both collisions with zero loss in motion range.
+          </p>
+        </div>
+
+        <div class="iteration-item">
+          <strong>Collision #2 &mdash; Fastener Engagement &amp; Wall Clearance</strong>
+          <p>
+            Initial 1.50 in button-head screws were too short to engage the nylon locking ring
+            through the square tubing and clipped the clevis walls. Switched to
+            <strong>1/4-20 &times; 1.75 in</strong> socket head cap screws with nyloc locknuts
+            for full thread engagement and clean wrench access.
+          </p>
+        </div>
+
+        <div class="iteration-item">
+          <strong>Vendor CAD Model Extension</strong>
+          <p>
+            Progressive Automations' STEP file is exported as a retracted solid shell without
+            an internal rod. Modeled a <strong>0.80 in &times; 6.50 in</strong> inner piston shaft
+            onto the eyelet sub-part to accurately visualize stroke geometry across the full
+            0°&ndash;55° sweep.
+          </p>
+        </div>
+      </div>
+
+      <div class="media-grid">
+        <figure class="figure-box" style="margin: 0;">
+          <img
+            src="../assets/tilt-mechanism/hero-iso.png"
+            alt="Clean shaded isometric CAD view of the tilting storage bin mechanism"
+          />
+          <figcaption class="figure-caption">
+            Final hardware-populated assembly with all interferences cleared.
+          </figcaption>
+        </figure>
+        <figure class="figure-box" style="margin: 0;">
+          <img
+            src="../assets/tilt-mechanism/lower-bracket-drawing.png"
+            alt="2D ANSI dimensioned fabrication drawing of Lower Bracket"
+          />
+          <figcaption class="figure-caption">
+            2D ANSI fabrication drawing with datum-referenced hole locations and clearance callouts.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Fabrication Package & Links -->
+    <section class="content-section">
+      <h2>4. Fabrication Package &amp; 3D CAD Inspection</h2>
+      <p>
+        All custom parts were prepared for manufacturing using format-specific exports:
+        <strong>STEP</strong> files for 3D CNC brackets, <strong>DXF</strong> profiles for
+        waterjet-cut hinge plates, and <strong>2D PDF drawings</strong> specifying 6061-T6
+        aluminum and clearance holes (0.260 in for clevis pins, 0.266 in for 1/4-20 bolts,
+        0.510 in for the 1/2-13 hinge pivot).
+      </p>
+      <div class="hero-links">
+        <!-- Replace # with your Onshape View-Only Share link -->
+        <a href="#" target="_blank" rel="noopener" class="btn btn-primary">Inspect 3D CAD in Onshape</a>
+        <a href="../assets/tilt-mechanism/drawings.pdf" target="_blank" rel="noopener" class="btn">Download 2D Drawing Packet (PDF)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Eric Zhong &middot; <a href="../index.html">Back to Portfolio</a>
+    </div>
+  </footer>
+</body>
+</html>
