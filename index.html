@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eric Zhong | Mechanical Engineering Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">Eric Zhong</a>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/ericz1118" target="_blank" rel="noopener">GitHub</a>
+        <!-- Replace # with your LinkedIn URL and resume PDF path when ready -->
+        <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Eric Zhong</h1>
+      <p>
+        Mechanical Engineering undergraduate at UC San Diego focused on CAD design,
+        electro-mechanical prototyping, and fabrication-ready assemblies. Member of
+        Triton Lunabotics, with hands-on experience in Onshape, SolidWorks, FDM 3D printing,
+        and full-stack software tooling.
+      </p>
+      <div class="hero-links">
+        <a href="projects/tilt-mechanism.html" class="btn btn-primary">View Featured Project</a>
+        <a href="https://github.com/ericz1118" target="_blank" rel="noopener" class="btn">GitHub (@ericz1118)</a>
+        <!-- Replace with your email address -->
+        <a href="mailto:your.email@ucsd.edu" class="btn">Email Me</a>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Selected Projects</h2>
+      <div class="project-grid">
+
+        <!-- Featured Project: Tilting Storage Bin Mechanism -->
+        <article class="card card-featured">
+          <img
+            src="assets/tilt-mechanism/tilt-sweep.gif"
+            alt="0 to 55 degree tilting storage bin mechanism animation in Onshape"
+            class="card-media"
+          />
+          <div class="card-body">
+            <div class="tags">
+              <span class="tag">Onshape CAD</span>
+              <span class="tag">DFMA</span>
+              <span class="tag">6061-T6 Aluminum</span>
+              <span class="tag tag-muted">CAD Complete</span>
+            </div>
+            <h3>Lunar Rover Tilting Storage Bin Mechanism</h3>
+            <p>
+              Designed a 24-inch 6061-T6 aluminum tilting frame driven by a 150 lb PA-14-6
+              linear actuator to achieve a 0°–55° regolith dump angle. Verified actuator
+              sizing via static lever-arm math, resolved bracket and fastener interferences,
+              and exported fabrication-ready STEP, DXF, and 2D ANSI drawings.
+            </p>
+            <a href="projects/tilt-mechanism.html" class="card-link">Read full case study &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Secondary Project 1 -->
+        <article class="card">
+          <div class="card-body">
+            <div class="tags">
+              <span class="tag">SolidWorks</span>
+              <span class="tag">FDM 3D Printing</span>
+              <span class="tag tag-muted">Write-up Coming Soon</span>
+            </div>
+            <h3>Parabolic Bell Rocket Nozzle Prototype</h3>
+            <p>
+              Modeled a parabolic bell rocket nozzle geometry in SolidWorks and fabricated
+              physical PLA test prototypes via FDM slicing for UC San Diego APL workshop
+              design validation.
+            </p>
+          </div>
+        </article>
+
+        <!-- Secondary Project 2 -->
+        <article class="card">
+          <div class="card-body">
+            <div class="tags">
+              <span class="tag">TypeScript</span>
+              <span class="tag">Firebase</span>
+              <span class="tag">Genkit</span>
+              <span class="tag tag-muted">Software</span>
+            </div>
+            <h3>Trip Planner &mdash; Full-Stack AI Web App</h3>
+            <p>
+              Built a multi-agent itinerary planning application using TypeScript, Firebase,
+              and Genkit with custom route mapping, expense tracking, and live image retrieval.
+            </p>
+            <a href="https://github.com/ericz1118" target="_blank" rel="noopener" class="card-link">View on GitHub &rarr;</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Eric Zhong &middot; Built with HTML/CSS on GitHub Pages
+    </div>
+  </footer>
+</body>
+</html>
